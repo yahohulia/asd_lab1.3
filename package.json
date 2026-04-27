@@ -1,0 +1,17 @@
+{
+  "name": "binary-tree-students",
+  "version": "1.0.0",
+  "description": "Binary tree with Student nodes - Lab work",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && node dist/main.js",
+    "level1": "npm run build && node dist/level1.js",
+    "level2": "npm run build && node dist/level2.js",
+    "level3": "npm run build && node dist/level3.js"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0"
+  }
+}
