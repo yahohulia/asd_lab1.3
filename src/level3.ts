@@ -1,33 +1,47 @@
 import { Student, TreeNode, printStudentTable } from "./level1";
 import { SearchableBinaryTree } from "./level2";
-
 export class FullBinaryTree extends SearchableBinaryTree {
   deleteFirstYearDormFemales(): number {
-    let count = 0;
     const targets = this.searchFirstYearDormFemales().map((s) => s.studentId);
     for (const key of targets) {
-      this.root = this._deleteByKey(this.root, key);
-      count++;
+      this.root = this._deleteRec(this.root, key);
     }
-    return count;
+    return targets.length;
   }
 
-  private _deleteByKey(node: TreeNode | null, key: number): TreeNode | null {
+  private _deleteRec(node: TreeNode | null, key: number): TreeNode | null {
     if (node === null) return null;
 
     if (key < node.data.studentId) {
-      node.left = this._deleteByKey(node.left, key);
+      node.left = this._deleteRec(node.left, key);
     } else if (key > node.data.studentId) {
-      node.right = this._deleteByKey(node.right, key);
+      node.right = this._deleteRec(node.right, key);
     } else {
-      if (node.left === null && node.right === null) return null;
-
-      if (node.left === null) return node.right;
-      if (node.right === null) return node.left;
-
+      if (node.left === null && node.right === null) {
+        console.log(
+          ` [${node.data.studentId}] ${node.data.lastName} — ЛИСТОК (немає нащадків)`,
+        );
+        return null;
+      }
+      if (node.left === null) {
+        console.log(
+          ` [${node.data.studentId}] ${node.data.lastName} — ОДИН нащадок (правий)`,
+        );
+        return node.right;
+      }
+      if (node.right === null) {
+        console.log(
+          ` [${node.data.studentId}] ${node.data.lastName} — ОДИН нащадок (лівий)`,
+        );
+        return node.left;
+      }
       const successor = this._findMin(node.right);
+      console.log(
+        ` [${node.data.studentId}] ${node.data.lastName} — ДВА нащадки` +
+          ` → замінено successor [${successor.data.studentId}] ${successor.data.lastName}`,
+      );
       node.data = successor.data;
-      node.right = this._deleteByKey(node.right, successor.data.studentId);
+      node.right = this._deleteRec(node.right, successor.data.studentId);
     }
     return node;
   }
@@ -39,7 +53,9 @@ export class FullBinaryTree extends SearchableBinaryTree {
 }
 
 export function runLevel3(): void {
-  console.log("  РІВЕНЬ 3 — Видалення: студентки 1-го курсу у гуртожитку");
+  console.log(
+    "  РІВЕНЬ 3 — Видалення студентів за критерієм (всі варіанти вузлів)",
+  );
 
   const tree = new FullBinaryTree();
 
@@ -50,49 +66,49 @@ export function runLevel3(): void {
     new Student("Шевченко", "Дмитро", 3, 20230005, "Чоловік", "Будинок"),
     new Student("Лисенко", "Олена", 1, 20230033, "Жінка", "Гуртожиток"),
     new Student("Поліщук", "Тетяна", 2, 20230055, "Жінка", "Квартира"),
-    new Student("Ткаченко", "Василь", 2, 20230060, "Чоловік", "Квартира"),
     new Student("Гриценко", "Наталія", 1, 20230082, "Жінка", "Гуртожиток"),
     new Student("Савченко", "Андрій", 4, 20230025, "Чоловік", "Будинок"),
     new Student("Кравченко", "Максим", 1, 20230090, "Чоловік", "Гуртожиток"),
     new Student("Остапенко", "Людмила", 1, 20230086, "Жінка", "Гуртожиток"),
     new Student("Іванченко", "Петро", 3, 20230095, "Чоловік", "Будинок"),
+    new Student("Захаренко", "Софія", 1, 20230083, "Жінка", "Гуртожиток"),
+    new Student("Яценко", "Роман", 2, 20230088, "Чоловік", "Квартира"),
   ];
 
   console.log("\nЗаповнюємо дерево...");
   for (const s of students) {
     tree.insert(s);
     console.log(
-      `   + [${s.studentId}] ${s.lastName.padEnd(12)} | курс ${s.course} | ${s.gender.padEnd(8)} | ${s.residence}`,
+      `[${s.studentId}] ${s.lastName.padEnd(12)} | курс ${s.course} | ${s.gender.padEnd(8)} | ${s.residence}`,
     );
   }
 
   tree.printTable("Дерево ДО видалення (паралельний обхід)");
 
-  console.log(
-    "\nКритерій видалення: стать=Жінка, курс=1, проживання=Гуртожиток",
-  );
   const candidates = tree.searchFirstYearDormFemales();
   if (candidates.length === 0) {
     console.log("Вузлів за критерієм не знайдено.");
-  } else {
-    printStudentTable(
-      candidates,
-      `Вузли для видалення (${candidates.length} шт.)`,
-    );
+    return;
   }
+  printStudentTable(
+    candidates,
+    `Вузли для видалення (${candidates.length} шт.)`,
+  );
 
-  console.log("\nВиконуємо видалення...");
+  console.log(
+    "\nВиконуємо видалення (стать=Жінка, курс=1, проживання=Гуртожиток)...",
+  );
   const deleted = tree.deleteFirstYearDormFemales();
-  console.log(`Видалено вузлів: ${deleted}`);
+  console.log(`\nВидалено вузлів: ${deleted}`);
 
   tree.printTable("Дерево ПІСЛЯ видалення (паралельний обхід)");
 
   const remaining = tree.searchFirstYearDormFemales();
   if (remaining.length === 0) {
-    console.log("У дереві більше немає вузлів за критерієм.\n");
+    console.log("Вузлів за критерієм більше немає.\n");
   } else {
     console.log(
-      `Залишилось ${remaining.length} вузлів за критерієм — перевірте логіку видалення.`,
+      `Залишилось ${remaining.length} вузлів — перевірте логіку видалення.`,
     );
   }
 }
