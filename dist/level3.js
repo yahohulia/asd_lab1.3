@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.FullBinaryTree = void 0;
-exports.runLevel3 = runLevel3;
+exports.runLevel3 = exports.FullBinaryTree = void 0;
 const level1_1 = require("./level1");
 const level2_1 = require("./level2");
 class FullBinaryTree extends level2_1.SearchableBinaryTree {
@@ -91,3 +90,4 @@ function runLevel3() {
         console.log(`Залишилось ${remaining.length} вузлів — перевірте логіку видалення.`);
     }
 }
+exports.runLevel3 = runLevel3;

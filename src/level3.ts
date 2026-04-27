@@ -23,6 +23,7 @@ export class FullBinaryTree extends SearchableBinaryTree {
         );
         return null;
       }
+
       if (node.left === null) {
         console.log(
           ` [${node.data.studentId}] ${node.data.lastName} — ОДИН нащадок (правий)`,
@@ -35,6 +36,7 @@ export class FullBinaryTree extends SearchableBinaryTree {
         );
         return node.left;
       }
+
       const successor = this._findMin(node.right);
       console.log(
         ` [${node.data.studentId}] ${node.data.lastName} — ДВА нащадки` +

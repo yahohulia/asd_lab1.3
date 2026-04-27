@@ -1,9 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BinaryTree = exports.TreeNode = exports.Student = void 0;
-exports.printStudentTable = printStudentTable;
-exports.col = col;
-exports.runLevel1 = runLevel1;
+exports.runLevel1 = exports.col = exports.printStudentTable = exports.BinaryTree = exports.TreeNode = exports.Student = void 0;
 class Student {
     constructor(lastName, firstName, course, studentId, gender, residence) {
         if (studentId < 0)
@@ -103,11 +100,13 @@ function printStudentTable(students, title) {
     }
     console.log(LINE);
 }
+exports.printStudentTable = printStudentTable;
 function col(str, width) {
     return str.length >= width
         ? str.slice(0, width - 1) + " "
         : str + " ".repeat(width - str.length);
 }
+exports.col = col;
 function runLevel1() {
     console.log("  РІВЕНЬ 1 — Бінарне дерево студентів, паралельний обхід");
     const tree = new BinaryTree();
@@ -132,3 +131,4 @@ function runLevel1() {
     tree.insert(new Student("Дубль", "Тест", 1, 20230045, "Чоловік", "Квартира"));
     tree.printTable();
 }
+exports.runLevel1 = runLevel1;
